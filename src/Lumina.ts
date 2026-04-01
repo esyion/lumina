@@ -91,7 +91,7 @@ class LuminaElement extends HTMLElement {
   private _div: HTMLDivElement | null = null;
 
   static get observedAttributes() {
-    return ['type', 'speed'];
+    return ['type', 'speed', 'chars', 'color'];
   }
 
   constructor() {
@@ -115,7 +115,7 @@ class LuminaElement extends HTMLElement {
       if (name === 'speed' && this._timer) {
         this.startAnimation();
       }
-      if (name === 'type') {
+      if (name === 'type' || name === 'chars' || name === 'color') {
         this.render();
         this.startAnimation();
       }
@@ -139,9 +139,67 @@ class LuminaElement extends HTMLElement {
     this.setAttribute('speed', String(value));
   }
 
-  private render() {
+  get chars(): string[] | null {
+    const charsAttr = this.getAttribute('chars');
+    if (charsAttr) {
+      try {
+        const parsed = JSON.parse(charsAttr);
+        if (Array.isArray(parsed) && parsed.every(item => typeof item === 'string')) {
+          return parsed;
+        }
+      } catch {
+        // JSON 解析失败，返回 null
+      }
+    }
+    return null;
+  }
+
+  set chars(value: string[] | null) {
+    if (value === null) {
+      this.removeAttribute('chars');
+    } else {
+      this.setAttribute('chars', JSON.stringify(value));
+    }
+  }
+
+  get color(): string | null {
+    return this.getAttribute('color');
+  }
+
+  set color(value: string | null) {
+    if (value === null) {
+      this.removeAttribute('color');
+    } else {
+      this.setAttribute('color', value);
+    }
+  }
+
+  private getChars(): string[] {
+    const customChars = this.chars;
+    if (customChars) {
+      return customChars;
+    }
     const config = SEQUENCES[this.type] || SEQUENCES['claude'];
-    const currentChar = config.chars[this._index] || config.chars[0];
+    return config.chars;
+  }
+
+  private getConfig(): SequenceConfig {
+    return SEQUENCES[this.type] || SEQUENCES['claude'];
+  }
+
+  private getColor(): string {
+    const customColor = this.color;
+    if (customColor) {
+      return customColor;
+    }
+    const config = this.getConfig();
+    return config.color;
+  }
+
+  private render() {
+    const chars = this.getChars();
+    const color = this.getColor();
+    const currentChar = chars[this._index] || chars[0];
 
     this.shadowRoot!.innerHTML = `
       <style>
@@ -149,8 +207,8 @@ class LuminaElement extends HTMLElement {
           display: inline-block;
         }
         .container {
-          color: ${config.color};
-          text-shadow: 0 0 20px ${config.color}66;
+          color: ${color};
+          text-shadow: 0 0 20px ${color}66;
           font-size: 42px;
           height: 60px;
           display: flex;
@@ -170,12 +228,12 @@ class LuminaElement extends HTMLElement {
       clearInterval(this._timer);
     }
 
-    const config = SEQUENCES[this.type] || SEQUENCES['claude'];
+    const chars = this.getChars();
 
     this._timer = setInterval(() => {
-      this._index = (this._index + 1) % config.chars.length;
+      this._index = (this._index + 1) % chars.length;
       if (this._div) {
-        this._div.textContent = config.chars[this._index];
+        this._div.textContent = chars[this._index];
       }
     }, this.speed);
   }

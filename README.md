@@ -181,6 +181,58 @@ export class AppModule {}
 <lumina-loading type="braille" speed="100"></lumina-loading>
 ```
 
+### 高级自定义
+
+#### 自定义字符序列
+
+通过 `chars` 属性传入 JSON 格式的字符数组，完全自定义动画内容：
+
+```html
+<!-- 使用自定义字符 -->
+<lumina-loading chars='["🚀","⭐","🌙","☀️"]' speed="100"></lumina-loading>
+
+<!-- 自定义文字动画 -->
+<lumina-loading chars='["L","O","A","D","I","N","G"]' speed="150"></lumina-loading>
+
+<!-- 自定义符号 -->
+<lumina-loading chars='["▖","▘","▝","▗"]' speed="120"></lumina-loading>
+```
+
+#### 自定义颜色
+
+通过 `color` 属性传入任意 CSS 颜色值：
+
+```html
+<!-- 自定义预设序列的颜色 -->
+<lumina-loading type="star" color="#ff6b6b"></lumina-loading>
+
+<!-- 结合自定义字符和颜色 -->
+<lumina-loading chars='["●","○","★"]' color="#00ff88"></lumina-loading>
+
+<!-- 支持所有 CSS 颜色格式 -->
+<lumina-loading type="snow" color="rgb(255, 107, 107)"></lumina-loading>
+<lumina-loading type="snow" color="hsl(330, 80%, 60%)"></lumina-loading>
+<lumina-loading type="snow" color="coral"></lumina-loading>
+```
+
+#### 完整自定义示例
+
+```html
+<!-- 完全自定义：字符 + 颜色 + 速度 -->
+<lumina-loading 
+  chars='["🔥","✨","💫","🌟"]' 
+  color="#ffd700" 
+  speed="80">
+</lumina-loading>
+
+<!-- 混合使用：预设序列 + 自定义颜色 -->
+<lumina-loading 
+  type="flower" 
+  color="#ff1493" 
+  speed="200">
+</lumina-loading>
+```
+
 ### JavaScript 动态控制
 
 ```javascript
@@ -195,6 +247,8 @@ el.speed = 200;
 |------|------|--------|------|
 | `type` | `SequenceKey` | `'claude'` | 动画序列类型，见下方可用序列列表 |
 | `speed` | `number` | `180` | 动画帧切换速度（毫秒） |
+| `chars` | `string[]` | `null` | 自定义字符序列（JSON 数组格式），优先级高于 `type` |
+| `color` | `string` | `null` | 自定义颜色值，支持所有 CSS 颜色格式，优先级高于预设颜色 |
 
 ## 可用的序列类型
 
