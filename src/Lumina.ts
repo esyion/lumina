@@ -1,0 +1,189 @@
+// 序列配置
+interface SequenceConfig {
+  name: string;
+  chars: string[];
+  color: string;
+}
+
+const SEQUENCES: Record<string, SequenceConfig> = {
+  claude: {
+    name: 'CLAUDE 轨迹',
+    chars: ['❋', '✱', '✲', '✻', '✼', '❋', '✻', '✱', '✲'],
+    color: '#fadb14',
+  },
+  diamond: {
+    name: '菱形脉冲',
+    chars: ['◇', '◆', '◈', '◆', '◇', '◆', '◈', '◆'],
+    color: '#40a9ff',
+  },
+  circle: {
+    name: '柔光圆环',
+    chars: ['·', '∙', '∘', '○', '◌', '◍', '◎', '●', '◐', '◑', '◒', '◓'],
+    color: '#b37feb',
+  },
+  step: {
+    name: '阶梯节奏',
+    chars: ['░', '▒', '▓', '█', '▓', '▒', '░'],
+    color: '#73d13d',
+  },
+  flower: {
+    name: '开花绽放',
+    chars: ['❀', '❁', '✿', '❃', '❋', '✾', '❀'],
+    color: '#ffadd2',
+  },
+  star: {
+    name: '星辰回环',
+    chars: ['✦', '✧', '✩', '✪', '✫', '✬', '✭', '✮', '✯'],
+    color: '#ffffff',
+  },
+  snow: {
+    name: '雪花晶格',
+    chars: ['·', '❄', '❅', '❆', '❄', '❅', '❆'],
+    color: '#e6f7ff',
+  },
+  spiral: {
+    name: '螺旋回声',
+    chars: ['◉', '◎', '○', '◌', '◍', '●', '◐', '◑'],
+    color: '#fadb14',
+  },
+  braille: {
+    name: '布莱叶码',
+    chars: ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'],
+    color: '#00ff00',
+  },
+  cypher: {
+    name: '密码矩阵',
+    chars: ['▞', '▚', '▜', '▙', '▟', '▛'],
+    color: '#00d8ff',
+  },
+  moon: {
+    name: '月相变化',
+    chars: ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'],
+    color: '#fffae6',
+  },
+  wave: {
+    name: '波浪起伏',
+    chars: ['_', '⎽', '⎼', '⎻', '⎺', '⎻', '⎼', '⎽'],
+    color: '#ff4d4f',
+  },
+  compass: {
+    name: '方向罗盘',
+    chars: ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'],
+    color: '#ff4500',
+  },
+  pixel: {
+    name: '像素方块',
+    chars: ['▣', '▤', '▥', '▦', '▧', '▨', '▩'],
+    color: '#722ed1',
+  },
+  clock: {
+    name: '时钟指针',
+    chars: ['🕐', '🕑', '🕒', '🕓', '🕔', '🕕', '🕖', '🕗', '🕘', '🕙', '🕚', '🕛'],
+    color: '#ffbb96',
+  },
+};
+
+export type SequenceKey = keyof typeof SEQUENCES;
+
+class LuminaElement extends HTMLElement {
+  private _index = 0;
+  private _timer: ReturnType<typeof setInterval> | null = null;
+  private _div: HTMLDivElement | null = null;
+
+  static get observedAttributes() {
+    return ['type', 'speed'];
+  }
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+  }
+
+  connectedCallback() {
+    this.render();
+    this.startAnimation();
+  }
+
+  disconnectedCallback() {
+    if (this._timer) {
+      clearInterval(this._timer);
+    }
+  }
+
+  attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
+    if (oldValue !== newValue) {
+      if (name === 'speed' && this._timer) {
+        this.startAnimation();
+      }
+      if (name === 'type') {
+        this.render();
+        this.startAnimation();
+      }
+    }
+  }
+
+  get type(): SequenceKey {
+    return (this.getAttribute('type') as SequenceKey) || 'claude';
+  }
+
+  set type(value: SequenceKey) {
+    this.setAttribute('type', value);
+  }
+
+  get speed(): number {
+    const speed = this.getAttribute('speed');
+    return speed !== null ? parseInt(speed, 10) : 180;
+  }
+
+  set speed(value: number) {
+    this.setAttribute('speed', String(value));
+  }
+
+  private render() {
+    const config = SEQUENCES[this.type] || SEQUENCES['claude'];
+    const currentChar = config.chars[this._index] || config.chars[0];
+
+    this.shadowRoot!.innerHTML = `
+      <style>
+        :host {
+          display: inline-block;
+        }
+        .container {
+          color: ${config.color};
+          text-shadow: 0 0 20px ${config.color}66;
+          font-size: 42px;
+          height: 60px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s ease;
+          font-family: monospace;
+        }
+      </style>
+      <div class="container">${currentChar}</div>
+    `;
+    this._div = this.shadowRoot!.querySelector('.container');
+  }
+
+  private startAnimation() {
+    if (this._timer) {
+      clearInterval(this._timer);
+    }
+
+    const config = SEQUENCES[this.type] || SEQUENCES['claude'];
+
+    this._timer = setInterval(() => {
+      this._index = (this._index + 1) % config.chars.length;
+      if (this._div) {
+        this._div.textContent = config.chars[this._index];
+      }
+    }, this.speed);
+  }
+}
+
+// 注册 Web Component
+if (typeof customElements !== 'undefined' && !customElements.get('lumina-loading')) {
+  customElements.define('lumina-loading', LuminaElement);
+}
+
+export default LuminaElement;

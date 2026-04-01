@@ -1,41 +1,34 @@
 {
   "name": "@radishon/lumina",
   "version": "1.0.1",
-  "description": "A beautiful animated loading indicator component for React with multiple preset sequences",
+  "description": "A beautiful animated loading indicator web component for all frameworks",
   "main": "dist/index.js",
-  "module": "dist/index.esm.js",
+  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts",
     "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
-    "react",
     "loading",
     "spinner",
     "animation",
     "lumina",
-    "component"
+    "web-component",
+    "react",
+    "vue",
+    "angular",
+    "svelte"
   ],
   "author": "",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
   },
-  "peerDependencies": {
-    "react": ">=16.8.0",
-    "react-dom": ">=16.8.0",
-    "vue": ">=2.0.0 || >=3.0.0"
-  },
+  "peerDependencies": {},
   "devDependencies": {
-    "@types/react": "^18.0.0",
-    "@types/react-dom": "^18.0.0",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
     "tsup": "^8.0.0",
     "typescript": "^5.0.0"
   }
