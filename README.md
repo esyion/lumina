@@ -50,6 +50,44 @@ function App() {
 
 ### Vue 3
 
+**重要配置**：需要在 `vite.config.js` 或 `vue.config.js` 中配置 `isCustomElement` 来禁用 Vue 对 Web Component 的解析：
+
+#### Vite 项目
+
+```js
+// vite.config.js
+export default {
+  vue: {
+    template: {
+      compilerOptions: {
+        isCustomElement: tag => tag === 'lumina-loading'
+      }
+    }
+  }
+}
+```
+
+#### Vue CLI 项目
+
+```js
+// vue.config.js
+module.exports = {
+  chainWebpack: config => {
+    config.module
+      .rule('vue')
+      .use('vue-loader')
+      .tap(options => ({
+        ...options,
+        compilerOptions: {
+          isCustomElement: tag => tag === 'lumina-loading'
+        }
+      }))
+  }
+}
+```
+
+**使用示例**：
+
 ```vue
 <template>
   <div class="loading-container">
@@ -63,6 +101,27 @@ import '@radishon/lumina'
 ```
 
 ### Vue 2
+
+**重要配置**：需要在 `vue.config.js` 中配置 `isCustomElement`：
+
+```js
+// vue.config.js
+module.exports = {
+  chainWebpack: config => {
+    config.module
+      .rule('vue')
+      .use('vue-loader')
+      .tap(options => ({
+        ...options,
+        compilerOptions: {
+          isCustomElement: tag => tag === 'lumina-loading'
+        }
+      }))
+  }
+}
+```
+
+**使用示例**：
 
 ```vue
 <template>
