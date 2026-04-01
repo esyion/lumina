@@ -14,9 +14,13 @@
   "keywords": ["react", "loading", "spinner", "animation", "lumina", "component"],
   "author": "",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
     "react": ">=16.8.0",
-    "react-dom": ">=16.8.0"
+    "react-dom": ">=16.8.0",
+    "vue": ">=2.0.0 || >=3.0.0"
   },
   "devDependencies": {
     "@types/react": "^18.0.0",

@@ -9,27 +9,27 @@ Lumina 是一个轻量级的 React Loading 组件，通过精心设计的 Unicod
 ## 安装
 
 ```bash
-npm install lumina
+npm install @radishon/lumina
 ```
 
 或
 
 ```bash
-yarn add lumina
+yarn add @radishon/lumina
 ```
 
 或
 
 ```bash
-pnpm add lumina
+pnpm add @radishon/lumina
 ```
 
 ## 使用示例
 
-### 基本用法
+### 基本用法 (React)
 
 ```tsx
-import { Lumina } from 'lumina';
+import { Lumina } from '@radishon/lumina';
 
 function App() {
   return (
@@ -38,6 +38,40 @@ function App() {
     </div>
   );
 }
+```
+
+### Vue 3 使用示例
+
+```vue
+<template>
+  <div class="loading-container">
+    <Lumina />
+  </div>
+</template>
+
+<script setup>
+import { Lumina } from '@radishon/lumina'
+</script>
+```
+
+### Vue 2 使用示例
+
+```vue
+<template>
+  <div class="loading-container">
+    <Lumina />
+  </div>
+</template>
+
+<script>
+import { Lumina } from '@radishon/lumina'
+
+export default {
+  components: {
+    Lumina
+  }
+}
+</script>
 ```
 
 ### 自定义序列类型
