@@ -2,7 +2,7 @@
 
 <div align="center">
 
-🌐 **在线演示**: [https://lumina.redishon.com](https://lumina.redishon.com)
+🌐 **在线演示**: [https://lumina.radishon.com](https://lumina.radishon.com)
 
 一个优雅的动画加载指示器 **Web Component**，提供多种预设动画序列，为你的应用增添独特的视觉体验。**适用于所有前端框架**。
 
