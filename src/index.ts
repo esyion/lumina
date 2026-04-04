@@ -1,5 +1,6 @@
 export { default as Lumina } from './Lumina';
-export type { SequenceKey } from './Lumina';
+export type { SequenceKey, SequenceConfig } from './sequence';
+export { SEQUENCES } from './sequence';
 
 // 自动注册 Web Component
 import LuminaElement from './Lumina';

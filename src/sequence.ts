@@ -142,6 +142,36 @@ export const SEQUENCES: Record<string, SequenceConfig> = {
         chars: ['░▒▓', '▒▓█', '▓█░', '█░▒', '░▒▓', '▒▓█'],
         color: '#ff69b4',
     },
+    // 中国传统
+    bagua: {
+        name: '八卦',
+        chars: ['☰', '☱', '☲', '☳', '☴', '☵', '☶', '☷'],
+        color: '#8d6e63',
+    },
+    // 几何角落
+    corners: {
+        name: '角落旋转',
+        chars: ['⌜', '⌝', '⌟', '⌞', '⌜', '⌝', '⌟', '⌞'],
+        color: '#80cbc4',
+    },
+    // 扑克纸牌
+    cards: {
+        name: '纸牌',
+        chars: ['🂡', '🂢', '🂣', '🂤', '🂥', '🂦', '🂧', '🂨'],
+        color: '#c62828',
+    },
+    // 装饰符号
+    ornament: {
+        name: '装饰符',
+        chars: ['❦', '❧', '❀', '✿', '❁', '❂', '❃', '❇', '❈'],
+        color: '#e91e63',
+    },
+    // 危险警告
+    radiation: {
+        name: '辐射警告',
+        chars: ['☢', '☣', '☠', '⚛', '☮', '☢', '☣', '☠'],
+        color: '#76ff03',
+    },
 };
 
 export type SequenceKey = keyof typeof SEQUENCES;

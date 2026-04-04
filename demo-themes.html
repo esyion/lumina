@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lumina 新序列候选 - 第二轮</title>
+  <title>Lumina 字符 Loading 探索</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -13,224 +13,367 @@
       padding: 40px 20px;
       min-height: 100vh;
     }
-    h1 { text-align: center; margin-bottom: 10px; font-size: 2rem; }
-    .subtitle { text-align: center; color: #888; margin-bottom: 40px; }
-    .approved { color: #52c41a; }
+    h1 { text-align: center; margin-bottom: 30px; font-size: 2rem; }
+    .section { margin-bottom: 40px; }
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #333;
+      color: #00bcd4;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 15px;
     }
     .card {
       background: rgba(255,255,255,0.05);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 10px;
+      padding: 15px;
       border: 1px solid rgba(255,255,255,0.1);
     }
-    .card-title { font-size: 1.1rem; margin-bottom: 8px; }
-    .card-meta { font-size: 0.85rem; color: #888; margin-bottom: 15px; }
+    .card-title { font-size: 1rem; margin-bottom: 5px; color: #ff69b4; }
+    .card-meta { font-size: 0.8rem; color: #888; margin-bottom: 10px; }
     .loading-preview {
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 80px;
-      font-size: 48px;
+      height: 70px;
+      font-size: 42px;
       font-family: monospace;
-      margin-bottom: 15px;
+      margin-bottom: 10px;
       border-radius: 8px;
       background: rgba(0,0,0,0.2);
     }
-    .chars-info { font-size: 0.75rem; color: #666; word-break: break-all; }
-    .section { margin-bottom: 40px; }
-    .section-title {
-      font-size: 1.3rem;
-      margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #333;
-    }
+    .chars-info { font-size: 0.7rem; color: #666; word-break: break-all; }
   </style>
 </head>
 <body>
-  <h1>✨ Lumina 新序列候选 - 第二轮</h1>
-  <p class="subtitle">已认可: <span class="approved">waveform, equalizer</span> | 请审查以下新候选</p>
+  <h1>✨ 字符 Loading 探索</h1>
 
-  <!-- 已认可的保留展示 -->
+  <!-- 拉丁字母 -->
   <div class="section">
-    <h2 class="section-title">✅ 已认可序列</h2>
+    <h2 class="section-title">🔤 拉丁字母</h2>
     <div class="grid">
-      <div class="card" style="border-color: #52c41a;">
-        <div class="card-title">equalizer - 音频均衡</div>
-        <div class="card-meta">颜色: #00bcd4 | 已认可</div>
-        <div class="loading-preview" data-chars='["▁","▂","▃","▄","▅","▆","▇","█","▇","▆","▅","▄"]' data-color="#00bcd4" data-speed="60"></div>
-        <div class="chars-info">▁ ▂ ▃ ▄ ▅ ▆ ▇ █</div>
+      <div class="card">
+        <div class="card-title">alpha-wave - 字母波浪</div>
+        <div class="card-meta">A B C D E F G 循环</div>
+        <div class="loading-preview" data-chars='["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"]' data-color="#4fc3f7" data-speed="80"></div>
+        <div class="chars-info">A-Z 字母序列</div>
       </div>
-      <div class="card" style="border-color: #52c41a;">
-        <div class="card-title">waveform - 波形振荡</div>
-        <div class="card-meta">颜色: #ff5722 | 已认可</div>
-        <div class="loading-preview" data-chars='["∿","◠","◡","∿","◠","◡"]' data-color="#ff5722" data-speed="150"></div>
-        <div class="chars-info">∿ ◠ ◡</div>
+      <div class="card">
+        <div class="card-title">loading-text - 加载文字</div>
+        <div class="card-meta">L-o-a-d-i-n-g 动态</div>
+        <div class="loading-preview" data-chars='["L","Lo","Loa","Load","Loadi","Loadin","Loading","Loading.","Loading..","Loading..."]' data-color="#81c784" data-speed="120"></div>
+        <div class="chars-info">Loading... 文字动画</div>
+      </div>
+      <div class="card">
+        <div class="card-title">dots-text - 点点点</div>
+        <div class="card-meta">. .. ... 循环</div>
+        <div class="loading-preview" data-chars='[".","..","...","....",".....","......",".....","....","...",".."]' data-color="#ffb74d" data-speed="150"></div>
+        <div class="chars-info">点号渐变</div>
+      </div>
+      <div class="card">
+        <div class="card-title">abc-spin - 三字母旋转</div>
+        <div class="card-meta">A B C 快速切换</div>
+        <div class="loading-preview" data-chars='["A","B","C","A","B","C"]' data-color="#f06292" data-speed="100"></div>
+        <div class="chars-info">简单三字母</div>
       </div>
     </div>
   </div>
 
-  <!-- 新候选：动态几何 -->
+  <!-- 希腊字母 -->
   <div class="section">
-    <h2 class="section-title">🌀 动态几何类</h2>
+    <h2 class="section-title">🇬🇷 希腊字母</h2>
     <div class="grid">
       <div class="card">
-        <div class="card-title">bounce - 弹跳球</div>
-        <div class="card-meta">颜色: #ff6b6b</div>
-        <div class="loading-preview" data-chars='["⠁","⠃","⠇","⡇","⣇","⣧","⣷","⣿","⣷","⣧","⣇","⡇"]' data-color="#ff6b6b" data-speed="80"></div>
-        <div class="chars-info">布莱叶球体弹跳</div>
+        <div class="card-title">greek-alpha - 希腊字母表</div>
+        <div class="card-meta">α β γ δ ε ζ η θ</div>
+        <div class="loading-preview" data-chars='["α","β","γ","δ","ε","ζ","η","θ","ι","κ","λ","μ","ν","ξ","ο","π","ρ","σ","τ","υ","φ","χ","ψ","ω"]' data-color="#7e57c2" data-speed="80"></div>
+        <div class="chars-info">α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ σ τ υ φ χ ψ ω</div>
       </div>
       <div class="card">
-        <div class="card-title">morph - 形态变换</div>
-        <div class="card-meta">颜色: #a8e6cf</div>
-        <div class="loading-preview" data-chars='["○","◐","◑","●","◉","◎","⊙","○"]' data-color="#a8e6cf" data-speed="100"></div>
-        <div class="chars-info">○ ◐ ◑ ● ◉ ◎ ⊙</div>
+        <div class="card-title">greek-sci - 科学符号</div>
+        <div class="card-meta">π Σ Δ ∞ √</div>
+        <div class="loading-preview" data-chars='["π","Σ","Δ","∞","√","∫","∂","∇","π","Σ","Δ"]' data-color="#26a69a" data-speed="120"></div>
+        <div class="chars-info">π Σ Δ ∞ √ ∫ ∂ ∇</div>
       </div>
       <div class="card">
-        <div class="card-title">shapeshift - 形状流转</div>
-        <div class="card-meta">颜色: #dcedc1</div>
-        <div class="loading-preview" data-chars='["△","▽","◇","○","□","■","△","▽"]' data-color="#dcedc1" data-speed="120"></div>
-        <div class="chars-info">△ ▽ ◇ ○ □ ■</div>
+        <div class="card-title">omega-pulse - 欧米伽脉冲</div>
+        <div class="card-meta">Ω 欧米伽变化</div>
+        <div class="loading-preview" data-chars='["Ω","ω","Ω","ω","Ω","ω"]' data-color="#ef5350" data-speed="200"></div>
+        <div class="chars-info">Ω ω 大小写切换</div>
       </div>
       <div class="card">
-        <div class="card-title">radar - 雷达扫描</div>
-        <div class="card-meta">颜色: #00d4aa</div>
-        <div class="loading-preview" data-chars='["◐","◑","◒","◓","◐","◑","◒","◓"]' data-color="#00d4aa" data-speed="100"></div>
-        <div class="chars-info">雷达扇形扫描</div>
-      </div>
-      <div class="card">
-        <div class="card-title">hexagon - 六边形脉动</div>
-        <div class="card-meta">颜色: #7fcdcd</div>
-        <div class="loading-preview" data-chars='["⬡","⬢","⬣","⬡","⬢","⬣"]' data-color="#7fcdcd" data-speed="150"></div>
-        <div class="chars-info">⬡ ⬢ ⬣</div>
+        <div class="card-title">phi-wave - 斐波那契</div>
+        <div class="card-meta">φ Φ 黄金比例</div>
+        <div class="loading-preview" data-chars='["φ","Φ","φ","Φ","φ","Φ"]' data-color="#ffd54f" data-speed="150"></div>
+        <div class="chars-info">φ Φ 黄金比例符号</div>
       </div>
     </div>
   </div>
 
-  <!-- 新候选：数字/符号动态 -->
+  <!-- 日文假名 -->
   <div class="section">
-    <h2 class="section-title">🔢 数字符号流</h2>
+    <h2 class="section-title">🇯🇵 日文假名</h2>
     <div class="grid">
       <div class="card">
-        <div class="card-title">counter - 数字跳动</div>
-        <div class="card-meta">颜色: #ffd93d</div>
-        <div class="loading-preview" data-chars='["0","1","2","3","4","5","6","7","8","9","0"]' data-color="#ffd93d" data-speed="80"></div>
-        <div class="chars-info">0-9 数字循环</div>
+        <div class="card-title">hiragana - 平假名</div>
+        <div class="card-meta">あいうえお 循环</div>
+        <div class="loading-preview" data-chars='["あ","い","う","え","お","か","き","く","け","こ","さ","し","す","せ","そ"]' data-color="#ec407a" data-speed="100"></div>
+        <div class="chars-info">あいうえおかきくけこさしすせそ</div>
       </div>
       <div class="card">
-        <div class="card-title">binary - 二进制流</div>
-        <div class="card-meta">颜色: #6bcb77</div>
-        <div class="loading-preview" data-chars='["0","1","01","10","0","1","01","10"]' data-color="#6bcb77" data-speed="100"></div>
-        <div class="chars-info">0 1 01 10</div>
+        <div class="card-title">katakana - 片假名</div>
+        <div class="card-meta">アイウエオ 循环</div>
+        <div class="loading-preview" data-chars='["ア","イ","ウ","エ","オ","カ","キ","ク","ケ","コ","サ","シ","ス","セ","ソ"]' data-color="#42a5f5" data-speed="100"></div>
+        <div class="chars-info">アイウエオカキクケコサシスセソ</div>
       </div>
       <div class="card">
-        <div class="card-title">dots - 点阵呼吸</div>
-        <div class="card-meta">颜色: #4d96ff</div>
-        <div class="loading-preview" data-chars='["·","⋯","⋯⋯","····","⋯⋯⋯","······","⋯⋯⋯⋯","········"]' data-color="#4d96ff" data-speed="120"></div>
-        <div class="chars-info">点阵渐变展开</div>
+        <div class="card-title">kanji-load - 漢字加载</div>
+        <div class="card-meta">読込中 表示</div>
+        <div class="loading-preview" data-chars='["読","読み","読み込","読み込み","読み込み中","読み込み中..."]' data-color="#66bb6a" data-speed="150"></div>
+        <div class="chars-info">読み込み中... 日语加载</div>
       </div>
       <div class="card">
-        <div class="card-title">braille-wave - 布莱叶波</div>
-        <div class="card-meta">颜色: #00ff88</div>
-        <div class="loading-preview" data-chars='["⠂","⠆","⠖","⠶","⠷","⠾","⠿","⡿","⣿","⠿","⠾","⠷"]' data-color="#00ff88" data-speed="70"></div>
-        <div class="chars-info">布莱叶点波浪</div>
+        <div class="card-title">zen-kana - 全角片假</div>
+        <div class="card-meta">ローディング</div>
+        <div class="loading-preview" data-chars='["ロ","ロー","ロード","ローディ","ローディン","ローディング","ローディング..."]' data-color="#ab47bc" data-speed="120"></div>
+        <div class="chars-info">ローディング 日语片假名</div>
       </div>
     </div>
   </div>
 
-  <!-- 新候选：能量/脉冲 -->
+  <!-- 韩文 -->
   <div class="section">
-    <h2 class="section-title">⚡ 能量脉冲类</h2>
+    <h2 class="section-title">🇰🇷 韩文</h2>
     <div class="grid">
       <div class="card">
-        <div class="card-title">pulse-dot - 脉冲点</div>
-        <div class="card-meta">颜色: #ff9f1c</div>
-        <div class="loading-preview" data-chars='["∙","●","∙","○","∙","●","∙","○"]' data-color="#ff9f1c" data-speed="100"></div>
-        <div class="chars-info">∙ ● ∙ ○ 脉冲呼吸</div>
+        <div class="card-title">hangul - 韩文字母</div>
+        <div class="card-meta">ㄱㄴㄷㄹㅁㅂㅅㅇ</div>
+        <div class="loading-preview" data-chars='["ㄱ","ㄴ","ㄷ","ㄹ","ㅁ","ㅂ","ㅅ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"]' data-color="#29b6f6" data-speed="100"></div>
+        <div class="chars-info">ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ</div>
       </div>
       <div class="card">
-        <div class="card-title">energy - 能量聚散</div>
-        <div class="card-meta">颜色: #ffbe0b</div>
-        <div class="loading-preview" data-chars='["✦","✧","✩","✪","✫","✬","✭","✮","✯","✦"]' data-color="#ffbe0b" data-speed="90"></div>
-        <div class="chars-info">能量星聚集</div>
-      </div>
-      <div class="card">
-        <div class="card-title">spark - 电火花</div>
-        <div class="card-meta">颜色: #e63946</div>
-        <div class="loading-preview" data-chars='["⚡","⚡⚡","⚡⚡⚡","⚡","⚡⚡","⚡⚡⚡"]' data-color="#e63946" data-speed="80"></div>
-        <div class="chars-info">⚡ 电火花闪烁</div>
-      </div>
-      <div class="card">
-        <div class="card-title">charge - 充能状态</div>
-        <div class="card-meta">颜色: #06d6a0</div>
-        <div class="loading-preview" data-chars='["○","◐","◑","◕","●","◉","●","○"]' data-color="#06d6a0" data-speed="100"></div>
-        <div class="chars-info">充能进度环</div>
+        <div class="card-title">hangul-load - 韩文加载</div>
+        <div class="card-meta">로딩중</div>
+        <div class="loading-preview" data-chars='["로","로딩","로딩중","로딩중...","로딩중","로딩"]' data-color="#ffca28" data-speed="150"></div>
+        <div class="chars-info">로딩중 韩语加载</div>
       </div>
     </div>
   </div>
 
-  <!-- 新候选：液体/流体 -->
+  <!-- 中文 -->
   <div class="section">
-    <h2 class="section-title">💧 液体流体类</h2>
+    <h2 class="section-title">🇨🇳 中文</h2>
     <div class="grid">
       <div class="card">
-        <div class="card-title">liquid - 液体晃动</div>
-        <div class="card-meta">颜色: #118ab2</div>
-        <div class="loading-preview" data-chars='["∽","∾","∿","∽","∾","∿","≀","∽"]' data-color="#118ab2" data-speed="120"></div>
-        <div class="chars-info">∽ ∾ ∿ ≀ 液体波</div>
+        <div class="card-title">chinese-load - 中文加载</div>
+        <div class="card-meta">加载中</div>
+        <div class="loading-preview" data-chars='["加","加载","加载中","加载中.","加载中..","加载中..."]' data-color="#ff7043" data-speed="150"></div>
+        <div class="chars-info">加载中...</div>
       </div>
       <div class="card">
-        <div class="card-title">ripple - 水纹扩散</div>
-        <div class="card-meta">颜色: #073b4c</div>
-        <div class="loading-preview" data-chars='["○","◎","◉","●","○","◎","◉","●"]' data-color="#073b4c" data-speed="150"></div>
-        <div class="chars-info">水纹同心圆扩散</div>
+        <div class="card-title">chinese-dots - 中文点</div>
+        <div class="card-meta">请稍候</div>
+        <div class="loading-preview" data-chars='["请","请稍","请稍候","请稍候.","请稍候..","请稍候..."]' data-color="#5c6bc0" data-speed="150"></div>
+        <div class="chars-info">请稍候...</div>
       </div>
       <div class="card">
-        <div class="card-title">bubble - 气泡浮起</div>
-        <div class="card-meta">颜色: #48cae4</div>
-        <div class="loading-preview" data-chars='["∘","○","◌","◍","◎","●","○","∘"]' data-color="#48cae4" data-speed="100"></div>
-        <div class="chars-info">气泡上升</div>
+        <div class="card-title">taiji - 太极阴阳</div>
+        <div class="card-meta">阴阳变化</div>
+        <div class="loading-preview" data-chars='["☯","☰","☱","☲","☳","☴","☵","☶","☷","☯"]' data-color="#78909c" data-speed="120"></div>
+        <div class="chars-info">☯ 八卦符号</div>
+      </div>
+      <div class="card">
+        <div class="card-title">bagua - 八卦</div>
+        <div class="card-meta">易经八卦</div>
+        <div class="loading-preview" data-chars='["☰","☱","☲","☳","☴","☵","☶","☷"]' data-color="#8d6e63" data-speed="150"></div>
+        <div class="chars-info">☰☱☲☳☴☵☶☷ 八卦</div>
       </div>
     </div>
   </div>
 
-  <!-- 新候选：光谱/彩虹 -->
+  <!-- 数学符号 -->
   <div class="section">
-    <h2 class="section-title">🌈 光谱渐变类</h2>
+    <h2 class="section-title">🔢 数学符号</h2>
     <div class="grid">
       <div class="card">
-        <div class="card-title">gradient - 渐变条</div>
-        <div class="card-meta">颜色: #ee82ee</div>
-        <div class="loading-preview" data-chars='["▏","▎","▍","▌","▋","▊","▉","█","▉","▊","▋","▌"]' data-color="#ee82ee" data-speed="60"></div>
-        <div class="chars-info">渐变进度条</div>
+        <div class="card-title">math-ops - 数学运算</div>
+        <div class="card-meta">+ - × ÷ =</div>
+        <div class="loading-preview" data-chars='["+","−","×","÷","=","≠","≈","≡","+","−","×","÷"]' data-color="#26c6da" data-speed="100"></div>
+        <div class="chars-info">+ − × ÷ = ≠ ≈ ≡</div>
       </div>
       <div class="card">
-        <div class="card-title">spectrum - 光谱扫描</div>
-        <div class="card-meta">颜色: #ff69b4</div>
-        <div class="loading-preview" data-chars='["░▒▓","▒▓█","▓█░","█░▒","░▒▓","▒▓█"]' data-color="#ff69b4" data-speed="150"></div>
-        <div class="chars-info">三段光谱滑动</div>
+        <div class="card-title">infinity - 无限循环</div>
+        <div class="card-meta">∞ 无限符号</div>
+        <div class="loading-preview" data-chars='["∞","♾","∞","♾","∞","♾"]' data-color="#ce93d8" data-speed="200"></div>
+        <div class="chars-info">∞ ♾ 无限</div>
+      </div>
+      <div class="card">
+        <div class="card-title">set-theory - 集合论</div>
+        <div class="card-meta">∈ ⊂ ⊃ ∪ ∩</div>
+        <div class="loading-preview" data-chars='["∈","∉","⊂","⊃","⊆","⊇","∪","∩","∅"]' data-color="#4db6ac" data-speed="120"></div>
+        <div class="chars-info">∈ ⊂ ⊃ ⊆ ⊇ ∪ ∩ ∅</div>
+      </div>
+      <div class="card">
+        <div class="card-title">arrows - 箭头方向</div>
+        <div class="card-meta">→ ← ↑ ↓ ↔</div>
+        <div class="loading-preview" data-chars='["→","←","↑","↓","↔","↕","⇒","⇐","⇔"]' data-color="#ff8a65" data-speed="100"></div>
+        <div class="chars-info">→ ← ↑ ↓ ↔ ↕ ⇒ ⇐ ⇔</div>
       </div>
     </div>
   </div>
 
-  <!-- 新候选：文字动画 -->
+  <!-- 制表符/边框 -->
   <div class="section">
-    <h2 class="section-title">📝 文字动画类</h2>
+    <h2 class="section-title">📐 制表符/边框</h2>
     <div class="grid">
       <div class="card">
-        <div class="card-title">loading - 加载文字</div>
-        <div class="card-meta">颜色: #adb5bd</div>
-        <div class="loading-preview" data-chars='["L","Lo","Loa","Load","Loadi","Loadin","Loading","Loading.","Loading..","Loading...","Loading"]' data-color="#adb5bd" data-speed="100"></div>
-        <div class="chars-info">Loading... 文字</div>
+        <div class="card-title">box-draw - 制表符</div>
+        <div class="card-meta">┌ ┐ └ ┘ ├ ┤</div>
+        <div class="loading-preview" data-chars='["┌","┐","┘","└","├","┤","┬","┴","┼"]' data-color="#90a4ae" data-speed="100"></div>
+        <div class="chars-info">┌ ┐ ┘ └ ├ ┤ ┬ ┴ ┼</div>
       </div>
       <div class="card">
-        <div class="card-title">wait - 等待文字</div>
-        <div class="card-meta">颜色: #6c757d</div>
-        <div class="loading-preview" data-chars='["W","Wa","Wai","Wait","Wait.","Wait..","Wait...","Wait....","Wait"]' data-color="#6c757d" data-speed="120"></div>
-        <div class="chars-info">Wait.... 文字</div>
+        <div class="card-title">box-double - 双线制表</div>
+        <div class="card-meta">╔ ╗ ╚ ╝ ╠ ╣</div>
+        <div class="loading-preview" data-chars='["╔","╗","╚","╝","╠","╣","╦","╩","╬"]' data-color="#b0bec5" data-speed="100"></div>
+        <div class="chars-info">╔ ╗ ╚ ╝ ╠ ╣ ╦ ╩ ╬</div>
+      </div>
+      <div class="card">
+        <div class="card-title">corners - 角落旋转</div>
+        <div class="card-meta">⌜ ⌝ ⌟ ⌞</div>
+        <div class="loading-preview" data-chars='["⌜","⌝","⌟","⌞","⌜","⌝","⌟","⌞"]' data-color="#80cbc4" data-speed="120"></div>
+        <div class="chars-info">⌜ ⌝ ⌟ ⌞ 角落符号</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 天文/星座 -->
+  <div class="section">
+    <h2 class="section-title">⭐ 天文星座</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">zodiac - 黄道十二宫</div>
+        <div class="card-meta">♈ ♉ ♊ ♋ ♌ ♍</div>
+        <div class="loading-preview" data-chars='["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"]' data-color="#fdd835" data-speed="150"></div>
+        <div class="chars-info">♈♉♊♋♌♍♎♏♐♑♒♓</div>
+      </div>
+      <div class="card">
+        <div class="card-title">planets - 行星</div>
+        <div class="card-meta">☉ ☽ ☿ ♀ ♁ ♂ ♃ ♄</div>
+        <div class="loading-preview" data-chars='["☉","☽","☿","♀","♁","♂","♃","♄","♅","♆","♇"]' data-color="#7986cb" data-speed="120"></div>
+        <div class="chars-info">☉ ☽ ☿ ♀ ♁ ♂ ♃ ♄ ♅ ♆ ♇</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 卡片/扑克 -->
+  <div class="section">
+    <h2 class="section-title">🃏 扑克/纸牌</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">suits - 花色</div>
+        <div class="card-meta">♠ ♥ ♦ ♣</div>
+        <div class="loading-preview" data-chars='["♠","♥","♦","♣","♠","♥","♦","♣"]' data-color="#e53935" data-speed="200"></div>
+        <div class="chars-info">♠ ♥ ♦ ♣ 四种花色</div>
+      </div>
+      <div class="card">
+        <div class="card-title">cards - 纸牌</div>
+        <div class="card-meta">🂡 🂢 🂣 🂤</div>
+        <div class="loading-preview" data-chars='["🂡","🂢","🂣","🂤","🂥","🂦","🂧","🂨"]' data-color="#c62828" data-speed="150"></div>
+        <div class="chars-info">扑克牌面</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 货币符号 -->
+  <div class="section">
+    <h2 class="section-title">💰 货币符号</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">currency - 货币</div>
+        <div class="card-meta">$ € £ ¥ ₹ ₿</div>
+        <div class="loading-preview" data-chars='["$","€","£","¥","₹","₿","₽","₩","₪","₴","฿"]' data-color="#43a047" data-speed="120"></div>
+        <div class="chars-info">$ € £ ¥ ₹ ₿ ₽ ₩ ₪ ₴ ฿</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 音乐符号 -->
+  <div class="section">
+    <h2 class="section-title">🎵 音乐符号</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">notes - 音符</div>
+        <div class="card-meta">♩ ♪ ♫ ♬</div>
+        <div class="loading-preview" data-chars='["♩","♪","♫","♬","♩","♪","♫","♬"]' data-color="#ab47bc" data-speed="150"></div>
+        <div class="chars-info">♩ ♪ ♫ ♬ 音符</div>
+      </div>
+      <div class="card">
+        <div class="card-title">rests - 休止符</div>
+        <div class="card-meta">𝄀 𝄁 𝄂 𝄃</div>
+        <div class="loading-preview" data-chars='["𝄀","𝄁","𝄂","𝄃","𝄄","𝄅"]' data-color="#8e24aa" data-speed="150"></div>
+        <div class="chars-info">休止符</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 棋类 -->
+  <div class="section">
+    <h2 class="section-title">♟️ 棋类</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">chess - 国际象棋</div>
+        <div class="card-meta">♔ ♕ ♖ ♗ ♘ ♙</div>
+        <div class="loading-preview" data-chars='["♔","♕","♖","♗","♘","♙","♚","♛","♜","♝","♞","♟"]' data-color="#455a64" data-speed="150"></div>
+        <div class="chars-info">♔♕♖♗♘♙♚♛♜♝♞♟</div>
+      </div>
+      <div class="card">
+        <div class="card-title">xiangqi - 中国象棋</div>
+        <div class="card-meta">帥仕相車馬炮兵</div>
+        <div class="loading-preview" data-chars='["帥","仕","相","車","馬","炮","兵","將","士","象","車","馬","炮","卒"]' data-color="#b71c1c" data-speed="120"></div>
+        <div class="chars-info">帥仕相車馬炮兵 將士象車馬炮卒</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 天气 -->
+  <div class="section">
+    <h2 class="section-title">🌤️ 天气符号</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">weather - 天气</div>
+        <div class="card-meta">☀ ☁ ☂ ☃ ☄ ★</div>
+        <div class="loading-preview" data-chars='["☀","☼","☁","☂","☃","☄","★","☆","☀","☼"]' data-color="#ff9800" data-speed="150"></div>
+        <div class="chars-info">☀ ☼ ☁ ☂ ☃ ☄ ★ ☆</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 特殊装饰 -->
+  <div class="section">
+    <h2 class="section-title">✨ 特殊装饰</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">ornament - 装饰符</div>
+        <div class="card-meta">❦ ❧ ❀ ✿ ❁ ❂</div>
+        <div class="loading-preview" data-chars='["❦","❧","❀","✿","❁","❂","❃","❇","❈"]' data-color="#e91e63" data-speed="120"></div>
+        <div class="chars-info">❦ ❧ ❀ ✿ ❁ ❂ ❃ ❇ ❈</div>
+      </div>
+      <div class="card">
+        <div class="card-title">dingbat - 装饰图案</div>
+        <div class="card-meta">✁ ✂ ✃ ✄ ✆ ✇</div>
+        <div class="loading-preview" data-chars='["✁","✂","✃","✄","✆","✇","✈","✉","✌","✍","✎","✏"]' data-color="#00bcd4" data-speed="100"></div>
+        <div class="chars-info">杂项装饰符号</div>
+      </div>
+      <div class="card">
+        <div class="card-title">radiation - 辐射警告</div>
+        <div class="card-meta">☢ ☣ ☠ ☮</div>
+        <div class="loading-preview" data-chars='["☢","☣","☠","⚛","☮","☢","☣","☠"]' data-color="#76ff03" data-speed="150"></div>
+        <div class="chars-info">☢ ☣ ☠ ⚛ ☮ 危险符号</div>
       </div>
     </div>
   </div>
@@ -242,7 +385,7 @@
       const speed = parseInt(el.dataset.speed);
       let index = 0;
       el.style.color = color;
-      el.style.textShadow = `0 0 20px ${color}66`;
+      el.style.textShadow = `0 0 15px ${color}66`;
       el.textContent = chars[0];
       setInterval(() => {
         index = (index + 1) % chars.length;
