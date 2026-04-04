@@ -8,7 +8,7 @@ export interface SequenceConfig {
 export const SEQUENCES: Record<string, SequenceConfig> = {
     claude: {
         name: 'CLAUDE 轨迹',
-        chars: ['❋', '✱', '✲', '✻', '✼', '❋', '✻', '✱', '✲'],
+        chars: ['✲', '✱', '✺', '✻', '✼', '✽', '✾'],
         color: '#fadb14',
     },
     diamond: {
