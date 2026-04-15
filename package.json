@@ -1,6 +1,6 @@
 {
   "name": "@radishon/lumina",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A beautiful animated loading indicator web component for all frameworks",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
