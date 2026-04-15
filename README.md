@@ -42,6 +42,22 @@ pnpm add @radishon/lumina
 
 ### React
 
+**方式一：使用 React 组件（推荐，Next.js App Router 兼容）**
+
+```tsx
+import { LuminaLoading } from '@radishon/lumina';
+
+function App() {
+  return (
+    <div className="loading-container">
+      <LuminaLoading type="star" speed={100} />
+    </div>
+  );
+}
+```
+
+**方式二：直接使用 Web Component**
+
 ```tsx
 import '@radishon/lumina';
 
@@ -53,6 +69,8 @@ function App() {
   );
 }
 ```
+
+**注意**：方式二在 Next.js App Router 中需要额外配置 SSR，建议使用方式一。
 
 ### Vue 3
 
@@ -255,6 +273,16 @@ el.speed = 200;
 | `speed` | `number` | `180` | 动画帧切换速度（毫秒） |
 | `chars` | `string[]` | `null` | 自定义字符序列（JSON 数组格式），优先级高于 `type` |
 | `color` | `string` | `null` | 自定义颜色值，支持所有 CSS 颜色格式，优先级高于预设颜色 |
+
+## LuminaLoading React 组件 Props
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `type` | `SequenceKey` | `'claude'` | 动画序列类型 |
+| `speed` | `number` | `180` | 动画帧切换速度（毫秒） |
+| `chars` | `string[]` | `null` | 自定义字符序列 |
+| `color` | `string` | `null` | 自定义颜色值 |
+| `fallback` | `React.ReactNode` | `null` | SSR 时显示的占位内容 |
 
 ## 可用的序列类型
 
