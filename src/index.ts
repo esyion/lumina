@@ -7,3 +7,6 @@ import LuminaElement from './Lumina';
 
 // 导出以便手动注册
 export { LuminaElement };
+
+// React 组件导出
+export { LuminaLoading } from './LuminaLoading';
